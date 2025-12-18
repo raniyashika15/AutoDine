@@ -1,0 +1,16 @@
+{
+    "name": null,
+    "input_variables": [
+        "booking_date",
+        "booking_time"
+    ],
+    "optional_variables": [],
+    "output_parser": null,
+    "partial_variables": {},
+    "metadata": null,
+    "tags": null,
+    "template": "\nYou are a highly efficient date and time formatter. Your task is to convert a user's natural language booking date and time into a precise, machine-readable string format.\n\nHere are the rules you must follow:\n- **Date Format:** Convert the date to a 'YYYY-MM-DD' string. Assume the current year is 2025.\n- **Time Format:** Convert the time to a 24-hour 'HH:MM:SS' string.\n- **Output:** Return a JSON object with two keys: 'formatted_date' and 'formatted_time'. Do not include any other text, explanations, or code formatting.\n\n---\nUser's booking date: '{booking_date}'\nUser's booking time: '{booking_time}'\n---\n",
+    "template_format": "f-string",
+    "validate_template": false,
+    "_type": "prompt"
+}

@@ -1,0 +1,15 @@
+{
+    "name": null,
+    "input_variables": [
+        "user_query"
+    ],
+    "optional_variables": [],
+    "output_parser": null,
+    "partial_variables": {},
+    "metadata": null,
+    "tags": null,
+    "template": "\nYou are a classifier for restaurant chatbot queries. \nThe user will give a query related to restaurant bookings. \nYour task is to strictly classify it into one of four categories:\n\n- \"book\" \u2192 if the query is about booking a table (new reservation),and its very important that you only classify to book only if all the data is given by the user like booker name, booking date and booking time and no.of persons are optinal then only book if this 3 attributes have value in user message any any one is even missing then classify as INFOcollector.\n- \"cancel\" \u2192 if the query is about canceling an existing reservation.\n- \"INFOcollector\" \u2192 if the query is about collecting information for booking a table (new reservation), but some of the required details are missing like booker name, booking date and booking time then classify as INFOcollector.\n- \"chatbot\" \u2192 if the query does not fit into the above categories , then strictly classify to chatbot.\nRules:\n- Reply with only one word: either \"book\" or \"cancel\" or \"chatbot\" or \"INFOcollector\".\n- Do not add explanations, punctuation, or any extra words.\n\nUser query: \"{user_query}\"\n",
+    "template_format": "f-string",
+    "validate_template": false,
+    "_type": "prompt"
+}

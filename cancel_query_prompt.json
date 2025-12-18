@@ -1,0 +1,12 @@
+{
+  "name": null,
+  "input_variables": [
+    "booker_name",
+    "booking_date",
+    "booking_time"
+  ],
+  "optional_variables": [],
+  "template": "You are a PostgreSQL expert.\n\nTable schema:\nCREATE TABLE bookings (\n  user_id SERIAL PRIMARY KEY,\n  booker_name VARCHAR(100),\n  num_persons INT,\n  booking_date DATE,\n  booking_time TIME\n);\n\nGenerate a SAFE SQL DELETE query.\nRules:\n- Always include booker_name and booking_date\n- If booking_time is provided (non-empty), include it in WHERE\n- Always delete only ONE row using LIMIT 1\n- Return ONLY the SQL query\n\nInputs:\nbooker_name: '{booker_name}'\nbooking_date: '{booking_date}'\nbooking_time: '{booking_time}'\n\nOutput:",
+  "template_format": "f-string",
+  "_type": "prompt"
+}

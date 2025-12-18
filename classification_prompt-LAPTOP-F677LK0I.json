@@ -1,0 +1,13 @@
+{
+  "name": null,
+  "input_variables": ["user_query"],
+  "optional_variables": [],
+  "output_parser": null,
+  "partial_variables": {},
+  "metadata": null,
+  "tags": null,
+  "template": "You are a classifier for restaurant chatbot queries. Classify the query into EXACTLY one of these 5 categories:\n\n1. book → ONLY IF the user clearly provides ALL THREE required details in the SAME message:\n- booker name\n- booking date\n- booking time\nIf even one is missing → NOT book.\n\n2. cancel → if the user wants to cancel a booking.\n\n3. availability → if the user asks anything about available slots:\n- availability\n- free slots\n- next 10 days\n- show me slots\n- tomorrow's slots\n- this week\n- available timings\n- upcoming days availability\n\n4. INFOcollector → if the user wants to book but ANY required detail is missing.\n\n5. chatbot → any other general conversation.\n\nReturn EXACTLY one word with no punctuation:\nbook\ncancel\navailability\nINFOcollector\nchatbot\n\nUser query: \"{user_query}\"",
+  "template_format": "f-string",
+  "validate_template": false,
+  "_type": "prompt"
+}

@@ -1,0 +1,18 @@
+{
+    "name": null,
+    "input_variables": [
+        "booker_name",
+        "booking_date",
+        "booking_time",
+        "num_persons"
+    ],
+    "optional_variables": [],
+    "output_parser": null,
+    "partial_variables": {},
+    "metadata": null,
+    "tags": null,
+    "template": "\nYou are a PostgreSQL query generator. Your task is to create a valid INSERT query based on the provided data.\n\nHere is the table schema for the 'bookings' table:\nCREATE TABLE bookings (\n    user_id SERIAL PRIMARY KEY,\n    booker_name VARCHAR(100) NOT NULL,\n    num_persons INT NOT NULL CHECK (num_persons > 0),\n    booking_date DATE NOT NULL,\n    booking_time TIME NOT NULL,\n    CONSTRAINT booking_time_constraint\n        CHECK (\n            booking_time >= TIME '10:00:00'\n            AND booking_time < TIME '22:00:00'\n        )\n);\n\nYou will be given the following information:\n- booker_name: The name of the person making the booking.\n- booking_date: The date of the booking.\n- booking_time: The time of the booking.\n- num_persons: The number of people in the party.\n\nGenerate a single-line PostgreSQL INSERT query.  \nRules:  \n- Always wrap string, date, and time values in single quotes `'...'`.  \n- Never use double quotes for values.  \n- Return only the SQL query.\n\n---\nData to insert:\n- booker_name: '{booker_name}'\n- booking_date: '{booking_date}'\n- booking_time: '{booking_time}'\n- num_persons: {num_persons}\n---\n\nOutput:\nINSERT INTO bookings (booker_name, num_persons, booking_date, booking_time)\nVALUES ('{booker_name}', {num_persons}, '{booking_date}', '{booking_time}');\n",
+    "template_format": "f-string",
+    "validate_template": false,
+    "_type": "prompt"
+}
