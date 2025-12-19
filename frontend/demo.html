@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoDine | Modern AI Dining</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .scroll-smooth { scroll-behavior: smooth; }
+        
+        /* Glassmorphism Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px border rgba(255, 255, 255, 0.1);
+        }
+
+        /* AI Pulse Animation */
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(245, 158, 11, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+        .animate-ai-pulse {
+            animation: pulse-glow 2s infinite;
+        }
+
+        /* Smooth Nav Transition */
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.8) !important;
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 0 !important;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-neutral-50 text-neutral-900 scroll-smooth">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-6 bg-transparent">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-2 group cursor-pointer">
+                <div class="bg-amber-500 p-2 rounded-xl group-hover:rotate-12 transition-transform duration-300">
+                    <i data-lucide="utensils" class="text-white w-6 h-6"></i>
+                </div>
+                <span id="logo-text" class="text-2xl font-bold tracking-tight text-white transition-colors duration-300">
+                    Auto<span class="text-amber-500">Dine</span>
+                </span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-10 font-medium">
+                <a href="#home" class="nav-link text-white/90 hover:text-amber-500 transition-colors">Home</a>
+                <a href="#experience" class="nav-link text-white/90 hover:text-amber-500 transition-colors">Experience</a>
+                <a href="#booking" class="nav-link text-white/90 hover:text-amber-500 transition-colors">Project</a>
+                <a href="https://api.whatsapp.com/send?phone=14155238886&text=join%20forget-powerful" target="_blank" 
+                   class="bg-amber-500 hover:bg-amber-600 text-white px-7 py-3 rounded-full transition-all animate-ai-pulse active:scale-95 font-semibold">
+                    Book AI Table
+                </a>
+            </div>
+
+            <button class="md:hidden text-white" id="menu-btn">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <section id="home" class="relative h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1920&q=80" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-neutral-50"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-6 w-full">
+            <div class="max-w-3xl" data-aos="fade-right">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full text-amber-400 mb-8">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+                    </span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-white">Groq Llama 3.1 Integrated</span>
+                </div>
+                <h1 class="text-6xl md:text-8xl font-bold text-white mb-8 leading-[1.1]">
+                    Fine Dining,<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">Autonomously.</span>
+                </h1>
+                <p class="text-xl text-neutral-300 mb-12 leading-relaxed max-w-xl">
+                    Experience the future of reservations. Our AI agent manages bookings, handles cancellations, and enforces capacity—all via WhatsApp.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-5">
+                    <a href="https://api.whatsapp.com/send?phone=14155238886&text=join%20forget-powerful" target="_blank" 
+                       class="bg-amber-500 hover:bg-amber-600 text-white px-10 py-5 rounded-2xl text-lg font-bold transition-all flex items-center justify-center gap-3 shadow-xl hover:-translate-y-1">
+                        Start Chatting
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#booking" class="bg-white/5 hover:bg-white/10 backdrop-blur-md text-white border border-white/20 px-10 py-5 rounded-2xl text-lg font-bold transition-all text-center">
+                        Technical Specs
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="py-32 bg-neutral-50">
+        <div class="max-w-7xl mx-auto px-6 text-center mb-20" data-aos="fade-up">
+            <h2 class="text-amber-600 font-bold uppercase tracking-[0.3em] text-xs mb-4">Core Engine</h2>
+            <h3 class="text-4xl md:text-5xl font-bold text-neutral-900">Why AutoDine?</h3>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-10">
+            <div class="group p-10 rounded-[2.5rem] bg-white border border-neutral-200 hover:border-amber-400/50 transition-all duration-500 hover:shadow-2xl hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+                <div class="bg-amber-50 p-4 rounded-2xl w-fit mb-8 group-hover:bg-amber-500 transition-colors duration-500">
+                    <i data-lucide="brain-circuit" class="w-8 h-8 text-amber-600 group-hover:text-white"></i>
+                </div>
+                <h4 class="text-2xl font-bold mb-4">Natural Language</h4>
+                <p class="text-neutral-500 leading-relaxed">
+                    No rigid forms. Speak naturally to the AI. It extracts names, dates, and times using advanced LangGraph logic.
+                </p>
+            </div>
+
+            <div class="group p-10 rounded-[2.5rem] bg-white border border-neutral-200 hover:border-amber-400/50 transition-all duration-500 hover:shadow-2xl hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
+                <div class="bg-amber-50 p-4 rounded-2xl w-fit mb-8 group-hover:bg-amber-500 transition-colors duration-500">
+                    <i data-lucide="database" class="w-8 h-8 text-amber-600 group-hover:text-white"></i>
+                </div>
+                <h4 class="text-2xl font-bold mb-4">Atomic SQL Sync</h4>
+                <p class="text-neutral-500 leading-relaxed">
+                    Connected to Neon PostgreSQL. Real-time availability checks ensure zero double-bookings or database conflicts.
+                </p>
+            </div>
+
+            <div class="group p-10 rounded-[2.5rem] bg-white border border-neutral-200 hover:border-amber-400/50 transition-all duration-500 hover:shadow-2xl hover:-translate-y-2" data-aos="fade-up" data-aos-delay="300">
+                <div class="bg-amber-50 p-4 rounded-2xl w-fit mb-8 group-hover:bg-amber-500 transition-colors duration-500">
+                    <i data-lucide="shield-check" class="w-8 h-8 text-amber-600 group-hover:text-white"></i>
+                </div>
+                <h4 class="text-2xl font-bold mb-4">Conflict Resolution</h4>
+                <p class="text-neutral-500 leading-relaxed">
+                    The agent handles cancellation turn-by-turn. It identifies specific slots using SQL CTID logic for high precision.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="py-32 bg-neutral-900 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-[120px]"></div>
+        
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-20 items-center">
+                <div class="lg:w-1/2" data-aos="fade-right">
+                    <h2 class="text-amber-500 font-bold mb-6 flex items-center gap-3">
+                        <i data-lucide="terminal" class="w-5 h-5"></i>
+                        SYSTEM ARCHITECTURE
+                    </h2>
+                    <h3 class="text-4xl md:text-6xl font-bold text-white mb-10 leading-tight">
+                        Modular AI State Management.
+                    </h3>
+                    
+                    <div class="space-y-8">
+                        <div class="flex gap-6">
+                            <div class="text-amber-500 font-mono text-xl">01</div>
+                            <div>
+                                <h5 class="text-white text-xl font-bold mb-2">Twilio Webhooks</h5>
+                                <p class="text-neutral-400">Receives WhatsApp payloads and triggers the Flask backend.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="text-amber-500 font-mono text-xl">02</div>
+                            <div>
+                                <h5 class="text-white text-xl font-bold mb-2">LangGraph State Machine</h5>
+                                <p class="text-neutral-400">Orchestrates the LLM logic, managing intent and information gathering.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="text-amber-500 font-mono text-xl">03</div>
+                            <div>
+                                <h5 class="text-white text-xl font-bold mb-2">PostgreSQL (Neon)</h5>
+                                <p class="text-neutral-400">Stores atomic booking data with precise capacity triggers.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2 w-full" data-aos="zoom-in">
+                    <div class="glass p-10 rounded-[3rem] border border-white/10 shadow-3xl">
+                        <div class="flex items-center justify-between mb-10">
+                            <div class="flex items-center gap-3">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            </div>
+                            <div class="text-neutral-500 text-xs font-mono">THREAD_ID: WA-9183...</div>
+                        </div>
+
+                        <div class="space-y-6 mb-12">
+                            <div class="flex flex-col items-end">
+                                <div class="bg-amber-500 text-white px-6 py-3 rounded-2xl rounded-tr-none text-sm max-w-[85%]">
+                                    Book a table for Yashika on [Date] at [Time]
+                                </div>
+                                <span class="text-[10px] text-neutral-500 mt-2">USER SENT</span>
+                            </div>
+                            <div class="flex flex-col items-start">
+                                <div class="bg-neutral-800 text-neutral-200 px-6 py-3 rounded-2xl rounded-tl-none text-sm max-w-[85%] border border-white/5 italic">
+                                    AI Agent is processing...
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-start">
+                                <div class="bg-neutral-800 text-white px-6 py-4 rounded-2xl rounded-tl-none text-sm max-w-[85%] border border-amber-500/30">
+                                    ✅ <strong>Booking Confirmed!</strong> Date and slot validated in SQL. Table 4/5 occupied.
+                                </div>
+                                <span class="text-[10px] text-amber-500 mt-2">AGENT RESPONDED</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-neutral-900/50 p-6 rounded-2xl border border-white/5">
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-xs text-neutral-500 uppercase font-bold tracking-widest">Live Node Stats</span>
+                                <span class="text-[10px] text-green-500 bg-green-500/10 px-2 py-0.5 rounded-full">Active</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <div class="text-[10px] text-neutral-500 mb-1 font-bold">CURRENT NODE</div>
+                                    <div class="text-xs text-white font-mono">Final_Response</div>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] text-neutral-500 mb-1 font-bold">SQL STATUS</div>
+                                    <div class="text-xs text-white font-mono">Commit Success</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 bg-white border-t border-neutral-200">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-10">
+            <div>
+                <div class="text-2xl font-bold tracking-tight text-neutral-900 mb-2">
+                    Auto<span class="text-amber-500">Dine</span>
+                </div>
+                <div class="text-neutral-500 text-sm">AI-Driven Hospitality Solutions</div>
+            </div>
+            
+            <div class="flex items-center gap-10 text-sm font-medium text-neutral-600">
+                <a href="#home" class="hover:text-amber-500 transition-colors">Home</a>
+                <a href="#experience" class="hover:text-amber-500 transition-colors">Logic</a>
+                <a href="#booking" class="hover:text-amber-500 transition-colors">Specs</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="text-right">
+                    <div class="text-[10px] text-neutral-400 font-bold uppercase tracking-widest">Backend Version</div>
+                    <div class="text-sm font-mono text-neutral-900">v1.2.0-stable</div>
+                </div>
+                <div class="w-px h-8 bg-neutral-200"></div>
+                <i data-lucide="github" class="w-6 h-6 text-neutral-400 cursor-pointer hover:text-neutral-900"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            easing: 'ease-out-cubic'
+        });
+
+        lucide.createIcons();
+
+        // Navbar Interaction
+        const navbar = document.getElementById('navbar');
+        const logoText = document.getElementById('logo-text');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('nav-scrolled');
+                logoText.classList.replace('text-white', 'text-neutral-900');
+                navLinks.forEach(link => link.classList.replace('text-white/90', 'text-neutral-700'));
+            } else {
+                navbar.classList.remove('nav-scrolled');
+                logoText.classList.replace('text-neutral-900', 'text-white');
+                navLinks.forEach(link => link.classList.replace('text-neutral-700', 'text-white/90'));
+            }
+        });
+    </script>
+</body>
+</html>
