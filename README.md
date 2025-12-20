@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/b60d3b9c-6957-4149-95e0-dbde2cccd809
+
 # 🍽️ WhatsApp Restaurant Booking Bot (AI Powered)
 
 An **AI-powered WhatsApp chatbot** that allows users to **book restaurant tables**, check availability, and receive intelligent responses using **LangGraph, LangChain, LLMs, and Twilio**.
